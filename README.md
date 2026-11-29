@@ -4,27 +4,28 @@ Reddit posts and comments from six GLP-1 subreddits, collected daily (via the Ar
 API) by the workflow in [Tsovinar1986/Ozempic](https://github.com/Tsovinar1986/Ozempic). This branch holds only data; the
 code, the schema and how collection works are described in the [main README](https://github.com/Tsovinar1986/Ozempic#readme).
 
-_Updated automatically after every run. Last update: 2026-11-28 22:10 UTC.
+_Updated automatically after every run. Last update: 2026-11-29 21:59 UTC.
 Oldest stream continues from 2025-06-03._
 
-**Ozempic comments: 72,437 of 100,000 (72.4%)** `██████████████░░░░░░`
+**Ozempic comments: 72,541 of 100,000 (72.5%)** `███████████████░░░░░`
 
 ## How much data
 
 | | rows |
 |---|---:|
-| comments | 3,545,290 |
+| comments | 3,548,358 |
 | posts | 233,278 |
-| Ozempic export | 72,437 of 100,000 (72.4%) |
+| Ozempic export | 72,541 of 100,000 (72.5%) |
 
 ## Latest run
 
-The run at 2026-11-28 22:10 UTC added **+10,818 comments**, **+1,039 posts** and **+126** Ozempic comments (now 72,437 of 100,000 (72.4%)); the oldest stream moved from 2025-06-01 to 2025-06-03.
+The run at 2026-11-29 21:59 UTC added **+3,068 comments**, **+0 posts** and **+104** Ozempic comments (now 72,541 of 100,000 (72.5%)).
 
 Recent runs (newest first; full list in `state/run_history.jsonl`):
 
 | run (UTC) | comments added | posts added | export rows added | comments total | posts total | oldest next day |
 |---|---:|---:|---:|---:|---:|---|
+| 2026-11-29 21:59 | +3,068 | +0 | +104 | 3,548,358 | 233,278 | 2025-06-03 |
 | 2026-11-28 22:10 | +10,818 | +1,039 | +126 | 3,545,290 | 233,278 | 2025-06-03 |
 | 2026-11-27 23:19 | +3,627 | +0 | +14 | 3,534,472 | 232,239 | 2025-06-01 |
 | 2026-11-27 00:08 | +7,907 | +430 | +119 | 3,530,845 | 232,239 | 2025-06-01 |
@@ -43,32 +44,32 @@ Recent runs (newest first; full list in `state/run_history.jsonl`):
 | [Tsovinar1986/Ozempic](https://github.com/Tsovinar1986/Ozempic/tree/data) | synced after every run (public) | `git clone --branch data --single-branch https://github.com/Tsovinar1986/Ozempic.git ozempic-data` |
 | [adele-kha/uitbreiden_drug_experience](https://github.com/adele-kha/uitbreiden_drug_experience/tree/data) | synced after every run (private) | `git clone --branch data --single-branch https://github.com/adele-kha/uitbreiden_drug_experience.git ozempic-data` |
 
-## Ozempic export: 72,437 of 100,000 (72.4%)
+## Ozempic export: 72,541 of 100,000 (72.5%)
 
-`██████████████░░░░░░` **72,437 of 100,000 (72.4%)** comments mentioning "ozempic" collected so far.
+`███████████████░░░░░` **72,541 of 100,000 (72.5%)** comments mentioning "ozempic" collected so far.
 
 | | |
 |---|---:|
-| collected | 72,437 |
+| collected | 72,541 |
 | target | 100,000 |
-| still to collect | 27,563 |
-| added by the latest run | +126 |
-| comment dates | 2024-01-01 → 2025-06-02 |
+| still to collect | 27,459 |
+| added by the latest run | +104 |
+| comment dates | 2024-01-01 → 2025-06-03 |
 
 File: `exports/ozempic_100k_comments.csv`. Columns: `comment_id, subreddit, author, body, score, created_at, permalink`.
 Bodies can contain line breaks, so count rows with a CSV reader, not `wc -l`.
 
 ## Collected so far
 
-**Comments: 3,545,290 rows**
+**Comments: 3,548,358 rows**
 
 | subreddit | rows | from | through |
 |---|---:|---|---|
 | Zepbound | 1,271,721 | 2024-01-01 | 2025-06-02 |
 | tirzepatidecompound | 756,360 | 2024-01-01 | 2025-06-02 |
-| Mounjaro | 535,463 | 2024-01-01 | 2025-06-02 |
-| Semaglutide | 532,430 | 2024-01-01 | 2025-06-02 |
-| Ozempic | 412,505 | 2024-01-01 | 2025-06-02 |
+| Mounjaro | 536,898 | 2024-01-01 | 2025-06-03 |
+| Semaglutide | 533,274 | 2024-01-01 | 2025-06-03 |
+| Ozempic | 413,294 | 2024-01-01 | 2025-06-03 |
 | compoundedsemaglutide | 36,811 | 2024-01-01 | 2025-06-02 |
 
 **Posts: 233,278 rows**
