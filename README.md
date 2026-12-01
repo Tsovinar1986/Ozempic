@@ -40,9 +40,8 @@ no duplicates and no gaps.
 The workflow runs in this public repository (free GitHub Actions minutes) and stores everything
 on the `data` branch of the private team repository
 [UitbreidenAI/drug-exp-api](https://github.com/UitbreidenAI/drug-exp-api/tree/data). After every
-run that branch is copied, unchanged, to the `data` branch of this repository and of
-[adele-kha/uitbreiden_drug_experience](https://github.com/adele-kha/uitbreiden_drug_experience/tree/data),
-so all three hold the same data:
+run that branch is copied, unchanged, to the `data` branch of this repository, so both hold the
+same data:
 
 ```text
 data branch/
@@ -80,8 +79,7 @@ Join comments to posts with `comment.post_id == post.fullname`.
 
 Everything the workflow collects lives on the **`data` branch of
 [UitbreidenAI/drug-exp-api](https://github.com/UitbreidenAI/drug-exp-api/tree/data)**, and is copied
-after every run to the `data` branch of [this repository](https://github.com/Tsovinar1986/Ozempic/tree/data)
-and of [adele-kha/uitbreiden_drug_experience](https://github.com/adele-kha/uitbreiden_drug_experience/tree/data).
+after every run to the `data` branch of [this repository](https://github.com/Tsovinar1986/Ozempic/tree/data).
 The `main` branch here holds only code.
 
 <!-- data-stats:start -->
@@ -121,8 +119,8 @@ The CSV `body` field can contain line breaks, so count rows with a CSV reader, n
 
 ### Getting the data
 
-Browse it on GitHub with the branch selector set to `data` in any of the three repositories (the
-copy in this repository is public; the other two need access), or clone it next to the code:
+Browse it on GitHub with the branch selector set to `data` in either repository (the
+copy in this repository is public; drug-exp-api needs team access), or clone it next to the code:
 
 ```bash
 git clone --branch data --single-branch https://github.com/UitbreidenAI/drug-exp-api.git data
@@ -145,9 +143,9 @@ ozempic = pd.read_csv("data/exports/ozempic_100k_comments.csv")
 ### History
 
 Until 2026-10-31 the data was collected on this repository's own `data` branch and copied to both
-team repositories. From then until 2026-11-18 only drug-exp-api was updated; since then the copies
-are synced again after every run (fast-forward only, so a diverged copy is reported, not
-overwritten). The code is also kept on the `research-data-reddit` branch of both team repositories.
+team repositories. From then until 2026-11-18 only drug-exp-api was updated; from 2026-11-21 all
+three copies were merged and synced after every run. Since 2026-12-01 the data goes to drug-exp-api
+and this repository only; adele-kha/uitbreiden_drug_experience's `data` branch stops at that date. The code is also kept on the `research-data-reddit` branch of both team repositories.
 
 ### Size
 
@@ -196,9 +194,9 @@ continues to add data independently. Override paths or the cap with `--input`,
 `--output`, and `--limit`.
 
 GitHub Actions setup ([.github/workflows/collect.yml](.github/workflows/collect.yml)): the workflow
-reads and pushes drug-exp-api's `data` branch, then syncs it to the other two repositories, with
-the `TEAM_REPO_TOKEN` secret: a classic personal access token (`ghp_…`) with the `repo` scope from an
-account with write access to drug-exp-api and adele-kha/uitbreiden_drug_experience. A fine-grained
+reads and pushes drug-exp-api's `data` branch, then copies it to this repository, with the
+`TEAM_REPO_TOKEN` secret: a classic personal access token (`ghp_…`) with the `repo` scope from an
+account with write access to drug-exp-api. A fine-grained
 token (`github_pat_…`) does not work: it cannot reach repositories owned by another account. The
 copy in this repository is pushed with the workflow's own token. When the secret expires, runs fail
 at **Check out data branch** until it is replaced; nothing is lost meanwhile. Start a run by hand from the **Actions** tab → **Collect Reddit data** → **Run workflow**;
@@ -214,3 +212,87 @@ stops starting new days after 5 hours (Collect step capped at 345 minutes, job a
   and if a request still fails after 20 minutes, pauses 30 minutes and retries the same day.
 - Volume (Oct 2026): roughly 6–120 posts/day per subreddit; comments up to ~2,000/day (r/Zepbound).
   One day of all 6 configured subreddits is about 50 requests, an estimated 3–4 minutes.
+
+## Cadence app (chatbot website)
+
+A GLP-1 companion chatbot built on this data: a landing page with a "try it" chat bubble, sign
+up / sign in, chat-style onboarding, the chat itself (with voice: tap the mic, or **Talk** for a
+hands-free conversation), 1:1 video calls (WebRTC), and pricing/checkout screens (payments are
+not connected yet). Code: [frontend/](frontend/) (React + Tailwind) and [backend/](backend/) (FastAPI).
+
+### What you need
+
+- **Python 3.10+** and **Node.js 20+** ([python.org](https://www.python.org/downloads/), [nodejs.org](https://nodejs.org/))
+- A browser: Safari, Edge or Chrome (Firefox works, but has no voice input)
+- Optional: a Claude API key. Without one, chat replies come from Cadence's built-in guide
+  ("Demo answers" badge); with one, Claude answers every question personally.
+
+Run the backend and the frontend in **two terminal windows**, then open **http://localhost:5173**.
+
+### macOS and Linux
+
+Terminal 1 (backend):
+
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env              # optional: put your key after ANTHROPIC_API_KEY=
+uvicorn app.main:app --reload --port 8000
+```
+
+Terminal 2 (frontend):
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+On Linux, if `python3 -m venv` fails, install the venv package first
+(Debian/Ubuntu: `sudo apt install python3-venv`).
+
+### Windows (PowerShell)
+
+Terminal 1 (backend):
+
+```powershell
+cd backend
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+copy .env.example .env            # optional: put your key after ANTHROPIC_API_KEY=
+uvicorn app.main:app --reload --port 8000
+```
+
+If PowerShell refuses to run `Activate.ps1`, run this once and try again:
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. (In the old Command Prompt, use
+`.venv\Scripts\activate.bat` instead.)
+
+Terminal 2 (frontend):
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+### If port 8000 is already in use
+
+Start the backend on another port (for example `--port 8010`), then create a file
+`frontend/.env.local` containing `API_TARGET=http://localhost:8010` and run `npm run dev` again.
+This works the same on every system.
+
+### Trying it out
+
+1. Open http://localhost:5173 and click the chat bubble (bottom right) to try Cadence without an account.
+2. **Get started free** → create an account → answer the onboarding questions in the chat.
+3. Ask questions by typing, by tapping the mic, or with **Talk** for a spoken conversation.
+   The browser asks for microphone permission the first time.
+4. **Video call**: start a call, copy the invite link, and open it in a second browser signed in
+   with another account. Both browsers ask for camera and microphone access.
+5. To stop, press `Ctrl+C` in both terminals.
+
+Run the backend tests with `python -m pytest -q` inside `backend/` (with the virtual environment active).
+Details: [backend/README.md](backend/README.md), [frontend/README.md](frontend/README.md).
