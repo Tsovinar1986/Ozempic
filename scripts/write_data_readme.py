@@ -12,11 +12,10 @@ import pyarrow.parquet as pq
 
 CODE_REPO = "https://github.com/Tsovinar1986/Ozempic"
 # Collection runs in CODE_REPO (public, so Actions minutes are free). The first repository
-# is the source of truth; the workflow copies its data branch to the others after every run.
+# is the source of truth; the workflow copies its data branch to the second after every run.
 DATA_REPOS = [
     ("UitbreidenAI/drug-exp-api", "main copy (private)"),
     ("Tsovinar1986/Ozempic", "synced after every run (public)"),
-    ("adele-kha/uitbreiden_drug_experience", "synced after every run (private)"),
 ]
 EXPORT = "exports/ozempic_100k_comments.csv"
 EXPORT_TARGET = 100_000

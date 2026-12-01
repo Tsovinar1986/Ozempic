@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Save this run's data and bring every copy of the data branch to the same, complete state.
 #
-# Usage: scripts/save_and_sync.sh <data checkout> <main repo> <copy repo>=<TOKEN_ENV_VAR>...
-#   e.g. scripts/save_and_sync.sh data UitbreidenAI/drug-exp-api \
-#          Tsovinar1986/Ozempic=GH_TOKEN adele-kha/uitbreiden_drug_experience=TEAM_REPO_TOKEN
+# Usage: scripts/save_and_sync.sh <data checkout> <main repo> [<copy repo>=<TOKEN_ENV_VAR>...]
+#   e.g. scripts/save_and_sync.sh data UitbreidenAI/drug-exp-api Tsovinar1986/Ozempic=GH_TOKEN
+#   (what the workflow runs; since 2026-12-01 adele-kha/uitbreiden_drug_experience is no longer synced)
 #
 # Something else may also write the data branch (drug-exp-api's own collector, now disabled,
 # or a manual commit), and a copy can end up ahead of the main repository. A plain push then fails ("fetch first") and the
