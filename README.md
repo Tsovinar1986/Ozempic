@@ -4,27 +4,28 @@ Reddit posts and comments from six GLP-1 subreddits, collected daily (via the Ar
 API) by the workflow in [Tsovinar1986/Ozempic](https://github.com/Tsovinar1986/Ozempic). This branch holds only data; the
 code, the schema and how collection works are described in the [main README](https://github.com/Tsovinar1986/Ozempic#readme).
 
-_Updated automatically after every run. Last update: 2026-12-06 22:22 UTC.
+_Updated automatically after every run. Last update: 2026-12-08 02:57 UTC.
 Oldest stream continues from 2025-06-06._
 
-**Ozempic comments: 72,758 of 100,000 (72.8%)** `███████████████░░░░░`
+**Ozempic comments: 72,863 of 100,000 (72.9%)** `███████████████░░░░░`
 
 ## How much data
 
 | | rows |
 |---|---:|
-| comments | 3,570,884 |
+| comments | 3,572,339 |
 | posts | 234,904 |
-| Ozempic export | 72,758 of 100,000 (72.8%) |
+| Ozempic export | 72,863 of 100,000 (72.9%) |
 
 ## Latest run
 
-The run at 2026-12-05 22:37 UTC added **+1,798 comments**, **+536 posts** and **+5** Ozempic comments (now 72,758 of 100,000 (72.8%)); the oldest stream moved from 2025-06-05 to 2025-06-06.
+The run at 2026-12-08 02:57 UTC added **+1,455 comments**, **+0 posts** and **+105** Ozempic comments (now 72,863 of 100,000 (72.9%)).
 
 Recent runs (newest first; full list in `state/run_history.jsonl`):
 
 | run (UTC) | comments added | posts added | export rows added | comments total | posts total | oldest next day |
 |---|---:|---:|---:|---:|---:|---|
+| 2026-12-08 02:57 | +1,455 | +0 | +105 | 3,572,339 | 234,904 | 2025-06-06 |
 | 2026-12-05 22:37 | +1,798 | +536 | +5 | 3,570,884 | 234,904 | 2025-06-06 |
 | 2026-12-04 22:33 | +3,801 | +0 | +10 | 3,569,086 | 234,368 | 2025-06-05 |
 | 2026-12-03 15:19 | +9,562 | +546 | +107 | 3,565,285 | 234,368 | 2025-06-05 |
@@ -34,7 +35,6 @@ Recent runs (newest first; full list in `state/run_history.jsonl`):
 | 2026-11-28 22:10 | +10,818 | +1,039 | +126 | 3,545,290 | 233,278 | 2025-06-03 |
 | 2026-11-27 23:19 | +3,627 | +0 | +14 | 3,534,472 | 232,239 | 2025-06-01 |
 | 2026-11-27 00:08 | +7,907 | +430 | +119 | 3,530,845 | 232,239 | 2025-06-01 |
-| 2026-11-25 23:41 | +1,223 | +0 | +17 | 3,522,938 | 231,809 | 2025-05-31 |
 
 ## Where to get it
 
@@ -43,32 +43,32 @@ Recent runs (newest first; full list in `state/run_history.jsonl`):
 | [UitbreidenAI/drug-exp-api](https://github.com/UitbreidenAI/drug-exp-api/tree/data) | main copy (private) | `git clone --branch data --single-branch https://github.com/UitbreidenAI/drug-exp-api.git ozempic-data` |
 | [Tsovinar1986/Ozempic](https://github.com/Tsovinar1986/Ozempic/tree/data) | synced after every run (public) | `git clone --branch data --single-branch https://github.com/Tsovinar1986/Ozempic.git ozempic-data` |
 
-## Ozempic export: 72,758 of 100,000 (72.8%)
+## Ozempic export: 72,863 of 100,000 (72.9%)
 
-`███████████████░░░░░` **72,758 of 100,000 (72.8%)** comments mentioning "ozempic" collected so far.
+`███████████████░░░░░` **72,863 of 100,000 (72.9%)** comments mentioning "ozempic" collected so far.
 
 | | |
 |---|---:|
-| collected | 72,758 |
+| collected | 72,863 |
 | target | 100,000 |
-| still to collect | 27,242 |
-| added by the latest run | +5 |
-| comment dates | 2024-01-01 → 2025-06-05 |
+| still to collect | 27,137 |
+| added by the latest run | +105 |
+| comment dates | 2024-01-01 → 2025-06-06 |
 
 File: `exports/ozempic_100k_comments.csv`. Columns: `comment_id, subreddit, author, body, score, created_at, permalink`.
 Bodies can contain line breaks, so count rows with a CSV reader, not `wc -l`.
 
 ## Collected so far
 
-**Comments: 3,570,884 rows**
+**Comments: 3,572,339 rows**
 
 | subreddit | rows | from | through |
 |---|---:|---|---|
 | Zepbound | 1,282,642 | 2024-01-01 | 2025-06-05 |
 | tirzepatidecompound | 762,144 | 2024-01-01 | 2025-06-05 |
 | Mounjaro | 539,400 | 2024-01-01 | 2025-06-05 |
-| Semaglutide | 534,951 | 2024-01-01 | 2025-06-05 |
-| Ozempic | 414,677 | 2024-01-01 | 2025-06-05 |
+| Semaglutide | 535,728 | 2024-01-01 | 2025-06-06 |
+| Ozempic | 415,355 | 2024-01-01 | 2025-06-06 |
 | compoundedsemaglutide | 37,070 | 2024-01-01 | 2025-06-05 |
 
 **Posts: 234,904 rows**
