@@ -86,7 +86,7 @@ The `main` branch here holds only code.
 <!-- Written by scripts/write_data_readme.py after every collection run; edits here are overwritten. -->
 **Ozempic export: 72,863 of 100,000 (72.9%)** `███████████████░░░░░` 27,137 still to collect.
 
-_Numbers as of 2026-12-09 01:31 UTC; next day to collect: 2025-06-06. The latest run (2026-12-08 02:57 UTC) added +1,455 comments, +0 posts and +105 Ozempic comments._
+_Numbers as of 2026-12-10 04:30 UTC; next day to collect: 2025-06-06. The latest run (2026-12-08 02:57 UTC) added +1,455 comments, +0 posts and +105 Ozempic comments._
 
 | | rows | by subreddit | days covered |
 |---|---:|---|---|
