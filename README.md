@@ -4,7 +4,7 @@ Reddit posts and comments from six GLP-1 subreddits, collected daily (via the Ar
 API) by the workflow in [Tsovinar1986/Ozempic](https://github.com/Tsovinar1986/Ozempic). This branch holds only data; the
 code, the schema and how collection works are described in the [main README](https://github.com/Tsovinar1986/Ozempic#readme).
 
-_Updated automatically after every run. Last update: 2026-12-09 01:31 UTC.
+_Updated automatically after every run. Last update: 2026-12-10 04:30 UTC.
 Oldest stream continues from 2025-06-06._
 
 **Ozempic comments: 72,863 of 100,000 (72.9%)** `███████████████░░░░░`
