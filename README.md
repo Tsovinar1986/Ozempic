@@ -4,10 +4,10 @@ Reddit posts and comments from six GLP-1 subreddits, collected daily (via the Ar
 API) by the workflow in [Tsovinar1986/Ozempic](https://github.com/Tsovinar1986/Ozempic). This branch holds only data; the
 code, the schema and how collection works are described in the [main README](https://github.com/Tsovinar1986/Ozempic#readme).
 
-_Updated automatically after every run. Last update: 2026-12-11 07:21 UTC.
+_Updated automatically after every run. Last update: 2026-12-15 20:57 UTC.
 Oldest stream continues from 2025-06-06._
 
-**Ozempic comments: 72,883 of 100,000 (72.9%)** `███████████████░░░░░`
+**Ozempic comments: 72,883 of 73,000 (99.8%)** `████████████████████`
 
 ## How much data
 
@@ -15,11 +15,11 @@ Oldest stream continues from 2025-06-06._
 |---|---:|
 | comments | 3,574,260 |
 | posts | 234,904 |
-| Ozempic export | 72,883 of 100,000 (72.9%) |
+| Ozempic export | 72,883 of 73,000 (99.8%) |
 
 ## Latest run
 
-The run at 2026-12-11 07:21 UTC added **+1,921 comments**, **+0 posts** and **+20** Ozempic comments (now 72,883 of 100,000 (72.9%)).
+The run at 2026-12-11 07:21 UTC added **+1,921 comments**, **+0 posts** and **+20** Ozempic comments (now 72,883 of 73,000 (99.8%)).
 
 Recent runs (newest first; full list in `state/run_history.jsonl`):
 
@@ -43,15 +43,15 @@ Recent runs (newest first; full list in `state/run_history.jsonl`):
 | [UitbreidenAI/drug-exp-api](https://github.com/UitbreidenAI/drug-exp-api/tree/data) | main copy (private) | `git clone --branch data --single-branch https://github.com/UitbreidenAI/drug-exp-api.git ozempic-data` |
 | [Tsovinar1986/Ozempic](https://github.com/Tsovinar1986/Ozempic/tree/data) | synced after every run (public) | `git clone --branch data --single-branch https://github.com/Tsovinar1986/Ozempic.git ozempic-data` |
 
-## Ozempic export: 72,883 of 100,000 (72.9%)
+## Ozempic export: 72,883 of 73,000 (99.8%)
 
-`███████████████░░░░░` **72,883 of 100,000 (72.9%)** comments mentioning "ozempic" collected so far.
+`████████████████████` **72,883 of 73,000 (99.8%)** comments mentioning "ozempic" collected so far.
 
 | | |
 |---|---:|
 | collected | 72,883 |
-| target | 100,000 |
-| still to collect | 27,117 |
+| target | 73,000 |
+| still to collect | 117 |
 | added by the latest run | +20 |
 | comment dates | 2024-01-01 → 2025-06-06 |
 
@@ -88,7 +88,7 @@ Bodies can contain line breaks, so count rows with a CSV reader, not `wc -l`.
 |---|---|
 | `curated/comments/subreddit=<name>/date=<YYYY-MM-DD>.jsonl` | one comment per line, schema v1.0; `text` is the field for NLP |
 | `curated/posts/subreddit=<name>/date=<YYYY-MM-DD>.jsonl` | one post per line, schema v1.0; join comments with `post_id == fullname` |
-| `exports/ozempic_100k_comments.csv` | up to 100,000 most recent comments mentioning "ozempic" |
+| `exports/ozempic_100k_comments.csv` | up to 73,000 most recent comments mentioning "ozempic" |
 | `raw/<kind>/subreddit=<name>/date=<YYYY-MM-DD>.jsonl.gz` | the API response, unchanged |
 | `state/checkpoint.json` | next day to collect per stream |
 | `state/run_history.jsonl` | totals after each run that added data, behind the "Latest run" numbers |
