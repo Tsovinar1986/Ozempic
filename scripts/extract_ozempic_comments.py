@@ -1,4 +1,4 @@
-"""Export up to 100,000 curated comments mentioning Ozempic to CSV."""
+"""Export up to 73,000 curated comments mentioning Ozempic to CSV."""
 
 import argparse
 import os
@@ -42,7 +42,7 @@ def _curated_files(input_dir):
     return files, ext, False
 
 
-def extract_ozempic_comments(input_dir, output_file, limit=100_000):
+def extract_ozempic_comments(input_dir, output_file, limit=73_000):
     files, ext, is_s3 = _curated_files(str(input_dir))
 
     with duckdb.connect() as connection:
@@ -104,8 +104,8 @@ def main():
     parser.add_argument(
         "--limit",
         type=positive_int,
-        default=100_000,
-        help="maximum matching comments to export (default: 100000)",
+        default=73_000,
+        help="maximum matching comments to export (default: 73000)",
     )
     args = parser.parse_args()
 
