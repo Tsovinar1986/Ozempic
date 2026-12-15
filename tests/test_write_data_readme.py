@@ -34,12 +34,12 @@ def test_render_counts_rows_and_coverage(tmp_path):
     assert "**Comments: 2 rows**" in text
     assert "| Ozempic | 2 | 2024-01-01 | 2024-01-02 |" in text
     assert "| Zepbound | 1 | 2024-03-05 | 2024-03-05 |" in text
-    assert "**1 of 100,000 (0.0%)** comments mentioning" in text
-    assert "| still to collect | 99,999 |" in text
+    assert "**1 of 73,000 (0.0%)** comments mentioning" in text
+    assert "| still to collect | 72,999 |" in text
     assert "continues from 2024-01-03" in text
     assert "2026-10-28 12:00 UTC" in text
     assert "| comments | 2 |" in text
-    assert "| Ozempic export | 1 of 100,000 (0.0%) |" in text
+    assert "| Ozempic export | 1 of 73,000 (0.0%) |" in text
     assert "https://github.com/UitbreidenAI/drug-exp-api.git ozempic-data" in text
 
 
@@ -84,7 +84,7 @@ def test_unchanged_run_is_not_recorded_again(tmp_path):
 def test_first_run_uses_old_readme_as_baseline(tmp_path):
     (tmp_path / "README.md").write_text(
         "Last update: 2026-11-16 21:10 UTC.\nOldest stream continues from 2024-01-02._\n\n"
-        "| comments | 1 |\n| posts | 0 |\n| Ozempic export | 0 of 100,000 |\n"
+        "| comments | 1 |\n| posts | 0 |\n| Ozempic export | 0 of 73,000 |\n"
     )
     _write_comments(tmp_path, 4)
     _write_checkpoint(tmp_path, "2024-01-05")
@@ -104,8 +104,8 @@ def test_export_progress_and_progress_json(tmp_path):
     now = datetime(2026, 11, 18, tzinfo=timezone.utc)
     write_progress(tmp_path, now)
     progress = json.loads((tmp_path / "state" / "progress.json").read_text())
-    assert progress["ozempic_export"] == "5 of 100,000 (0.0%)"
-    assert export_progress(69735) == "69,735 of 100,000 (69.7%)"
+    assert progress["ozempic_export"] == "5 of 73,000 (0.0%)"
+    assert export_progress(69735) == "69,735 of 73,000 (95.5%)"
 
 
 def test_main_readme_block_is_replaced(tmp_path):
@@ -119,6 +119,6 @@ def test_main_readme_block_is_replaced(tmp_path):
     text = readme.read_text()
     assert "old" not in text and text.endswith("\n\nrest\n")
     assert "| comments | 4 | Ozempic 4 | 2024-01-01 → 2024-01-01 |" in text
-    assert "**Ozempic export: 0 of 100,000 (0.0%)**" in text
+    assert "**Ozempic export: 0 of 73,000 (0.0%)**" in text
     assert "next day to collect: 2024-01-02" in text
     assert not update_main_readme(readme, tmp_path, now)  # unchanged on a second pass

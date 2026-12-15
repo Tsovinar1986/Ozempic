@@ -84,7 +84,7 @@ The `main` branch here holds only code.
 
 <!-- data-stats:start -->
 <!-- Written by scripts/write_data_readme.py after every collection run; edits here are overwritten. -->
-**Ozempic export: 72,883 of 100,000 (72.9%)** `███████████████░░░░░` 27,117 still to collect.
+**Ozempic export: 72,883 of 73,000 (99.8%)** `████████████████████` 117 still to collect.
 
 _Numbers as of 2026-12-11 07:22 UTC; next day to collect: 2025-06-06. The latest run (2026-12-11 07:21 UTC) added +1,921 comments, +0 posts and +20 Ozempic comments._
 
@@ -92,11 +92,11 @@ _Numbers as of 2026-12-11 07:22 UTC; next day to collect: 2025-06-06. The latest
 |---|---:|---|---|
 | comments | 3,574,260 | Zepbound 1.28M · tirzepatidecompound 762k · Mounjaro 541k · Semaglutide 536k · Ozempic 415k · compoundedsemaglutide 37k | 2024-01-01 → 2025-06-05 … 2025-06-06 |
 | posts | 234,904 | Zepbound 86k · Mounjaro 41k · Semaglutide 39k · tirzepatidecompound 39k · Ozempic 27k · compoundedsemaglutide 3.5k | 2024-01-01 → 2025-06-06 |
-| Ozempic export | 72,883 of 100,000 (72.9%) | comments from any subreddit mentioning "ozempic" | 2024-01-01 → 2025-06-06 |
+| Ozempic export | 72,883 of 73,000 (99.8%) | comments from any subreddit mentioning "ozempic" | 2024-01-01 → 2025-06-06 |
 <!-- data-stats:end -->
 
 The block above is rewritten on `main` by the workflow after every run. The `data` branch's own README.md is regenerated after every run with current numbers, the same
-"X of 100,000" progress, and a **Latest run** section showing how many comments, posts and Ozempic
+"X of 73,000" progress, and a **Latest run** section showing how many comments, posts and Ozempic
 comments that run added (history in `state/run_history.jsonl`, headline numbers in
 `state/progress.json`).
 
@@ -111,7 +111,7 @@ data commit message names the oldest one (`Collect data (oldest next day: 2024-0
 |---|---|---|
 | `curated/comments/subreddit=<name>/date=<YYYY-MM-DD>.jsonl` | one comment per line, [schema v1.0](#data-schema-v10) | analysis; `text` is the field for NLP |
 | `curated/posts/subreddit=<name>/date=<YYYY-MM-DD>.jsonl` | one post per line, schema v1.0 | analysis; join comments with `post_id == fullname` |
-| `exports/ozempic_100k_comments.csv` | up to 100,000 most recent comments mentioning "ozempic": `comment_id, subreddit, author, body, score, created_at, permalink` | opening in Excel/Google Sheets, labeling |
+| `exports/ozempic_100k_comments.csv` | up to 73,000 most recent comments mentioning "ozempic": `comment_id, subreddit, author, body, score, created_at, permalink` | opening in Excel/Google Sheets, labeling |
 | `raw/…/*.jsonl.gz` | the API response, unchanged | re-deriving fields the schema leaves out |
 | `state/checkpoint.json` | next day to collect per stream | checking progress |
 
@@ -173,12 +173,12 @@ python -m collector.collect --dest data          # local test run, writes to ./d
 python -m pytest tests
 ```
 
-## Exporting up to 100,000 Ozempic comments
+## Exporting up to 73,000 Ozempic comments
 
 The scheduled GitHub Actions workflow writes a refreshed CSV to
 `exports/ozempic_100k_comments.csv` on the `data` branch after each collection.
 It contains the latest matching comments (case-insensitive mention of
-`ozempic`), up to 100,000 rows. The daily collector continues adding data;
+`ozempic`), up to 73,000 rows. The daily collector continues adding data;
 the export rolls forward to include the newest matches.
 
 To generate the same export from local curated data:
@@ -188,7 +188,7 @@ python scripts/extract_ozempic_comments.py
 ```
 
 By default this reads `data/curated/comments/` (Parquet or JSONL) and writes
-`ozempic_100k_comments.csv`. The export contains up to 100,000 records; it may
+`ozempic_100k_comments.csv`. The export contains up to 73,000 records; it may
 contain fewer until enough matching data has been collected. The daily collector
 continues to add data independently. Override paths or the cap with `--input`,
 `--output`, and `--limit`.

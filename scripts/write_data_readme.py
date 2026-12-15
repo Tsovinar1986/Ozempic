@@ -18,7 +18,7 @@ DATA_REPOS = [
     ("Tsovinar1986/Ozempic", "synced after every run (public)"),
 ]
 EXPORT = "exports/ozempic_100k_comments.csv"
-EXPORT_TARGET = 100_000
+EXPORT_TARGET = 73_000
 PROGRESS = "state/progress.json"
 HISTORY = "state/run_history.jsonl"  # one line of totals per run that changed the data
 RECENT_RUNS = 10
@@ -170,7 +170,7 @@ def _bar(rows, width=20):
 
 
 def export_progress(rows):
-    """'69,735 of 100,000 (69.7%)'."""
+    """'69,735 of 73,000 (95.5%)'."""
     return f"{rows:,} of {EXPORT_TARGET:,} ({100 * rows / EXPORT_TARGET:.1f}%)"
 
 
@@ -270,7 +270,7 @@ Oldest stream continues from {oldest}._
 |---|---|
 | `curated/comments/subreddit=<name>/date=<YYYY-MM-DD>.jsonl` | one comment per line, schema v1.0; `text` is the field for NLP |
 | `curated/posts/subreddit=<name>/date=<YYYY-MM-DD>.jsonl` | one post per line, schema v1.0; join comments with `post_id == fullname` |
-| `{EXPORT}` | up to 100,000 most recent comments mentioning "ozempic" |
+| `{EXPORT}` | up to 73,000 most recent comments mentioning "ozempic" |
 | `raw/<kind>/subreddit=<name>/date=<YYYY-MM-DD>.jsonl.gz` | the API response, unchanged |
 | `state/checkpoint.json` | next day to collect per stream |
 | `{HISTORY}` | totals after each run that added data, behind the "Latest run" numbers |
