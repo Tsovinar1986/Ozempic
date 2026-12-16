@@ -1,94 +1,69 @@
-# Ozempic Reddit data pipeline
+# Ozempic Reddit data
 
-[![Ozempic comments](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FTsovinar1986%2FOzempic%2Fdata%2Fstate%2Fprogress.json&query=%24.ozempic_export&label=Ozempic%20comments&color=blue)](https://github.com/Tsovinar1986/Ozempic/tree/data)
-[![comments](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FTsovinar1986%2FOzempic%2Fdata%2Fstate%2Fprogress.json&query=%24.comments&label=comments%20collected&color=informational)](https://github.com/Tsovinar1986/Ozempic/tree/data)
-[![updated](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FTsovinar1986%2FOzempic%2Fdata%2Fstate%2Fprogress.json&query=%24.updated&label=last%20update&color=lightgrey)](https://github.com/Tsovinar1986/Ozempic/actions/workflows/collect.yml)
+Reddit posts and comments from six GLP-1 subreddits, collected daily (via the Arctic Shift
+API) by the workflow in [Tsovinar1986/Ozempic](https://github.com/Tsovinar1986/Ozempic). This branch holds only data; the
+code, the schema and how collection works are described in the [main README](https://github.com/Tsovinar1986/Ozempic#readme).
 
-Automated daily collection of posts and comments from GLP-1 subreddits (task 2.1),
-normalized into a fixed schema.
+_Updated automatically after every run. Last update: 2026-12-15 20:58 UTC.
+Oldest stream continues from 2025-06-06._
 
-## How it works
+**Ozempic comments: 72,883 of 73,000 (99.8%)** `████████████████████`
 
-```mermaid
-flowchart LR
-    cron["GitHub Actions<br/>daily cron 06:17 UTC"] --> script["collector/collect.py"]
-    cfg["config/subreddits.yaml<br/>subreddits, start_date,<br/>settle_hours"] --> script
-    ckpt[("data branch: state/checkpoint.json<br/>next day per subreddit+kind")] -- "1. read" --> script
-    script -- "2. GET /posts/search<br/>GET /comments/search<br/>(paged, 1 req / 4s)" --> api["Arctic Shift API"]
-    script -- "3. full records, untouched" --> raw[("data branch: raw/<br/>JSONL.gz")]
-    script -- "4. schema v1.0<br/>(collector/schema.py)" --> cur[("data branch: curated/<br/>JSONL")]
-    script -- "5. advance (after 3 & 4)" --> ckpt
-    cur --> use["analysis / labeling"]
-```
+## How much data
 
-Each run, for every `(kind, subreddit)`:
+| | rows |
+|---|---:|
+| comments | 3,574,260 |
+| posts | 234,904 |
+| Ozempic export | 72,883 of 73,000 (99.8%) |
 
-1. Read the checkpoint: the next UTC day to collect (or `start_date` the first time).
-2. Pick the days that are **finished and settled**: the day ended at least `settle_hours` (72h) ago.
-   Arctic Shift captures items within minutes of posting and re-captures them 36–61h later,
-   so waiting 72h means `score`/`num_comments` are the refreshed values, not ~0.
-   At most `max_days_per_run` days are done per run, so a long backfill spreads across runs.
-3. For each day, page through the API (`sort=asc`, 100 items per page) for `[00:00, 24:00)` UTC.
-4. Write that day's raw records and curated records, then advance the checkpoint by one day.
+## Latest run
 
-Days are taken from whichever `(kind, subreddit)` is furthest behind, one day at a time, so a run
-cut short by its time budget still advances all streams evenly.
+The run at 2026-12-11 07:21 UTC added **+1,921 comments**, **+0 posts** and **+20** Ozempic comments (now 72,883 of 73,000 (99.8%)).
 
-Because every day maps to fixed file paths, a crash or a re-run overwrites the same files:
-no duplicates and no gaps.
+Recent runs (newest first; full list in `state/run_history.jsonl`):
 
-The workflow runs in this public repository (free GitHub Actions minutes) and stores everything
-on the `data` branch of the private team repository
-[UitbreidenAI/drug-exp-api](https://github.com/UitbreidenAI/drug-exp-api/tree/data). After every
-run that branch is copied, unchanged, to the `data` branch of this repository, so both hold the
-same data:
+| run (UTC) | comments added | posts added | export rows added | comments total | posts total | oldest next day |
+|---|---:|---:|---:|---:|---:|---|
+| 2026-12-11 07:21 | +1,921 | +0 | +20 | 3,574,260 | 234,904 | 2025-06-06 |
+| 2026-12-08 02:57 | +1,455 | +0 | +105 | 3,572,339 | 234,904 | 2025-06-06 |
+| 2026-12-05 22:37 | +1,798 | +536 | +5 | 3,570,884 | 234,904 | 2025-06-06 |
+| 2026-12-04 22:33 | +3,801 | +0 | +10 | 3,569,086 | 234,368 | 2025-06-05 |
+| 2026-12-03 15:19 | +9,562 | +546 | +107 | 3,565,285 | 234,368 | 2025-06-05 |
+| 2026-12-02 10:50 | +1,622 | +544 | +82 | 3,555,723 | 233,822 | 2025-06-04 |
+| 2026-12-01 02:41 | +5,743 | +0 | +13 | 3,554,101 | 233,278 | 2025-06-04 |
+| 2026-11-29 21:59 | +3,068 | +0 | +104 | 3,548,358 | 233,278 | 2025-06-03 |
+| 2026-11-28 22:10 | +10,818 | +1,039 | +126 | 3,545,290 | 233,278 | 2025-06-03 |
+| 2026-11-27 23:19 | +3,627 | +0 | +14 | 3,534,472 | 232,239 | 2025-06-01 |
 
-```text
-data branch/
-├── raw/{posts|comments}/subreddit=Ozempic/date=2026-10-05.jsonl.gz    # exactly what the API returned
-├── curated/{posts|comments}/subreddit=Ozempic/date=2026-10-05.jsonl   # schema v1.0 + ingested_at, one JSON record per line
-├── exports/ozempic_100k_comments.csv                                  # see below
-└── state/checkpoint.json                                              # {"posts/Ozempic": "2026-10-08", ...}
-```
+## Where to get it
 
-Curated files are JSON Lines because `config/subreddits.yaml` sets `curated_format: jsonl`;
-set it to `parquet` to write Parquet instead. `--dest` also accepts an `s3://bucket/prefix`
-URI if the data later moves to S3.
-
-## Data schema (v1.0)
-
-JSON Schemas: [schema/post.schema.json](schema/post.schema.json),
-[schema/comment.schema.json](schema/comment.schema.json). The transform is in
-[collector/schema.py](collector/schema.py), and the collector and the converter script both use it.
-
-| | post | comment |
+| repository | role | clone just the data |
 |---|---|---|
-| identity | `id`, `fullname` (`t3_…`), `subreddit`, `author` | `id`, `fullname` (`t1_…`), `subreddit`, `author` |
-| time | `created_utc`, `created_at`, `edited_utc`, `retrieved_utc` | same |
-| text | `title`, `body`, **`text`** (title + body) | `body`, **`text`** |
-| thread | `num_comments` | `post_id` → post `fullname`, `parent_id`, `is_top_level`, `is_submitter` |
-| engagement | `score`, `upvote_ratio` | `score`, `controversiality` |
-| moderation | `is_removed`, `removed_by`, `over_18`, `flair` | `is_removed` |
-| provenance | `schema_version`, `type`, `source`, `permalink`, `url`, `is_self` | `schema_version`, `type`, `source`, `permalink` |
+| [UitbreidenAI/drug-exp-api](https://github.com/UitbreidenAI/drug-exp-api/tree/data) | main copy (private) | `git clone --branch data --single-branch https://github.com/UitbreidenAI/drug-exp-api.git ozempic-data` |
+| [Tsovinar1986/Ozempic](https://github.com/Tsovinar1986/Ozempic/tree/data) | synced after every run (public) | `git clone --branch data --single-branch https://github.com/Tsovinar1986/Ozempic.git ozempic-data` |
 
-Conventions: deleted authors become `null`; `[removed]`/`[deleted]` bodies become `null`, with
-`is_removed: true` and `text: ""`. `text` is the field to run NLP on.
-Join comments to posts with `comment.post_id == post.fullname`.
+## Ozempic export: 72,883 of 73,000 (99.8%)
 
-## Collected data
+`████████████████████` **72,883 of 73,000 (99.8%)** comments mentioning "ozempic" collected so far.
 
-Everything the workflow collects lives on the **`data` branch of
-[UitbreidenAI/drug-exp-api](https://github.com/UitbreidenAI/drug-exp-api/tree/data)**, and is copied
-after every run to the `data` branch of [this repository](https://github.com/Tsovinar1986/Ozempic/tree/data).
-The `main` branch here holds only code.
+| | |
+|---|---:|
+| collected | 72,883 |
+| target | 73,000 |
+| still to collect | 117 |
+| added by the latest run | +20 |
+| comment dates | 2024-01-01 → 2025-06-06 |
 
 <!-- data-stats:start -->
 <!-- Written by scripts/write_data_readme.py after every collection run; edits here are overwritten. -->
 **Ozempic export: 72,883 of 73,000 (99.8%)** `████████████████████` 117 still to collect.
 
-_Numbers as of 2026-12-11 07:22 UTC; next day to collect: 2025-06-06. The latest run (2026-12-11 07:21 UTC) added +1,921 comments, +0 posts and +20 Ozempic comments._
+## Collected so far
 
-| | rows | by subreddit | days covered |
+**Comments: 3,574,260 rows**
+
+| subreddit | rows | from | through |
 |---|---:|---|---|
 | comments | 3,574,260 | Zepbound 1.28M · tirzepatidecompound 762k · Mounjaro 541k · Semaglutide 536k · Ozempic 415k · compoundedsemaglutide 37k | 2024-01-01 → 2025-06-05 … 2025-06-06 |
 | posts | 234,904 | Zepbound 86k · Mounjaro 41k · Semaglutide 39k · tirzepatidecompound 39k · Ozempic 27k · compoundedsemaglutide 3.5k | 2024-01-01 → 2025-06-06 |
@@ -100,12 +75,16 @@ The block above is rewritten on `main` by the workflow after every run. The `dat
 comments that run added (history in `state/run_history.jsonl`, headline numbers in
 `state/progress.json`).
 
-Each run collects about 5 hours' worth (roughly 130–190 days of comments across all six
-subreddits) and always continues with the subreddit that is furthest behind, so comments are
-catching up with posts. `state/checkpoint.json` shows the next day to collect per stream, and each
-data commit message names the oldest one (`Collect data (oldest next day: 2024-04-08)`).
+| subreddit | rows | from | through |
+|---|---:|---|---|
+| Zepbound | 85,573 | 2024-01-01 | 2025-06-06 |
+| Mounjaro | 40,999 | 2024-01-01 | 2025-06-06 |
+| Semaglutide | 38,979 | 2024-01-01 | 2025-06-06 |
+| tirzepatidecompound | 38,774 | 2024-01-01 | 2025-06-06 |
+| Ozempic | 27,084 | 2024-01-01 | 2025-06-06 |
+| compoundedsemaglutide | 3,495 | 2024-01-01 | 2025-06-06 |
 
-### Which files to use
+## Files
 
 | path | contents | use it for |
 |---|---|---|
@@ -115,29 +94,18 @@ data commit message names the oldest one (`Collect data (oldest next day: 2024-0
 | `raw/…/*.jsonl.gz` | the API response, unchanged | re-deriving fields the schema leaves out |
 | `state/checkpoint.json` | next day to collect per stream | checking progress |
 
-The CSV `body` field can contain line breaks, so count rows with a CSV reader, not `wc -l`.
+## Loading
 
-### Getting the data
-
-Browse it on GitHub with the branch selector set to `data` in either repository (the
-copy in this repository is public; drug-exp-api needs team access), or clone it next to the code:
-
-```bash
-git clone --branch data --single-branch https://github.com/UitbreidenAI/drug-exp-api.git data
-# or, without team access: https://github.com/Tsovinar1986/Ozempic.git
-git -C data pull                     # later, to get new days; ./data is git-ignored here
-```
-
-Load it in Python:
+After cloning from any repository above:
 
 ```python
 import glob
 import pandas as pd
 
 comments = pd.concat(
-    pd.read_json(f, lines=True) for f in glob.glob("data/curated/comments/subreddit=*/*.jsonl")
+    pd.read_json(f, lines=True) for f in glob.glob("ozempic-data/curated/comments/subreddit=*/*.jsonl")
 )
-ozempic = pd.read_csv("data/exports/ozempic_100k_comments.csv")
+ozempic = pd.read_csv("ozempic-data/exports/ozempic_100k_comments.csv")
 ```
 
 ### History
