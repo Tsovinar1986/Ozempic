@@ -29,6 +29,10 @@ from collector.schema import COMMENT_FIELDS, POST_FIELDS, comment_to_schema, pos
 API = "https://arctic-shift.photon-reddit.com/api"
 USER_AGENT = "ozempic-research-collector/0.1"
 PAGE_LIMIT = 100
+# Some time windows make the API time out (422) on every request for 100 items while smaller
+# pages work. After repeated 422s the page size is halved, down to MIN_PAGE_LIMIT.
+MIN_PAGE_LIMIT = 10
+SHRINK_AFTER_422 = 2
 # Arctic Shift answers 422 "Timeout. Maybe slow down a bit" above ~20 requests/min
 # and then blocks for several minutes. With request latency, a 3s pause still tripped
 # blocks every ~10 minutes on long runs, so stay well below that.
@@ -53,7 +57,9 @@ log = logging.getLogger("collector")
 # --- API ---------------------------------------------------------------------
 
 def _get(session, url, params):
+    """GET with retries. May lower params["limit"] if the API keeps timing out."""
     give_up_at = time.monotonic() + RETRY_FOR_S
+    timeouts = 0
     for attempt in itertools.count():
         if time.monotonic() >= give_up_at:
             break
@@ -67,6 +73,13 @@ def _get(session, url, params):
             continue
         # 422 is the API's rate-limit/timeout response. After it, x-ratelimit-reset-at
         # (epoch ms) moves minutes ahead while x-ratelimit-reset still says <60s.
+        if resp.status_code == 422:
+            timeouts += 1
+            limit = params.get("limit", PAGE_LIMIT)
+            if timeouts >= SHRINK_AFTER_422 and limit > MIN_PAGE_LIMIT:
+                params["limit"] = max(MIN_PAGE_LIMIT, limit // 2)
+                timeouts = 0
+                log.warning("HTTP 422 again; asking for %d items per page", params["limit"])
         if resp.status_code in (422, 429) or resp.status_code >= 500:
             reset_at = int(resp.headers.get("x-ratelimit-reset-at", 0)) / 1000
             wait = min(max(reset_at - time.time(), 2 ** attempt * 5) + 5, MAX_WAIT_S)
@@ -83,17 +96,19 @@ def fetch_range(session, kind, subreddit, start_ts, end_ts):
 
     The API's `after`/`before` bounds are both exclusive.
     """
-    seen, items, cursor = set(), [], start_ts - 1
+    seen, items, cursor, limit = set(), [], start_ts - 1, PAGE_LIMIT
     while True:
-        page = _get(session, f"{API}/{kind}/search", {
+        params = {
             "subreddit": subreddit, "after": cursor, "before": end_ts,
-            "sort": "asc", "limit": PAGE_LIMIT,
-        })
+            "sort": "asc", "limit": limit,
+        }
+        page = _get(session, f"{API}/{kind}/search", params)
+        limit = params["limit"]  # keep a lowered page size for the rest of this range
         new = [x for x in page if x["id"] not in seen]
         for x in new:
             seen.add(x["id"])
         items.extend(new)
-        if len(page) < PAGE_LIMIT:
+        if len(page) < limit:
             return items
         # Re-include the last second so items sharing it across pages aren't lost
         # (dedup by id); if a page brought nothing new, step past it to avoid looping.

@@ -167,3 +167,35 @@ def test_run_pauses_and_retries_day_when_api_is_unavailable(monkeypatch, tmp_pat
     assert attempts == [jan1, jan1, jan1 + 86400]
     assert clock["now"] == 30 * 60
     assert read_checkpoint(str(tmp_path)) == {"posts/A": "2024-01-03"}
+
+
+def test_fetch_range_shrinks_pages_when_the_api_keeps_timing_out(monkeypatch):
+    from collector.collect import fetch_range
+
+    monkeypatch.setattr("collector.collect.time.sleep", lambda _: None)
+    items = [{"id": str(i), "created_utc": 1000 + i} for i in range(60)]
+    asked = []
+
+    class Response:
+        def __init__(self, status, data=None):
+            self.status_code, self.headers, self._data = status, {}, data
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"data": self._data}
+
+    class Session:
+        def get(self, url, params, timeout):
+            asked.append(params["limit"])
+            if params["limit"] > 25:  # this window only works with small pages
+                return Response(422)
+            rest = [x for x in items if x["created_utc"] > params["after"]]
+            return Response(200, rest[: params["limit"]])
+
+    got = fetch_range(Session(), "comments", "Zepbound", 1000, 2000)
+
+    assert [x["id"] for x in got] == [x["id"] for x in items]
+    assert asked[:5] == [100, 100, 50, 50, 25]
+    assert set(asked[5:]) == {25}  # the smaller size is kept for the rest of the range
