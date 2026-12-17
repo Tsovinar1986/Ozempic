@@ -4,7 +4,7 @@ Reddit posts and comments from six GLP-1 subreddits, collected daily (via the Ar
 API) by the workflow in [Tsovinar1986/Ozempic](https://github.com/Tsovinar1986/Ozempic). This branch holds only data; the
 code, the schema and how collection works are described in the [main README](https://github.com/Tsovinar1986/Ozempic#readme).
 
-_Updated automatically after every run. Last update: 2026-12-15 20:57 UTC.
+_Updated automatically after every run. Last update: 2026-12-17 15:14 UTC.
 Oldest stream continues from 2025-06-06._
 
 **Ozempic comments: 72,883 of 73,000 (99.8%)** `████████████████████`
@@ -42,6 +42,7 @@ Recent runs (newest first; full list in `state/run_history.jsonl`):
 |---|---|---|
 | [UitbreidenAI/drug-exp-api](https://github.com/UitbreidenAI/drug-exp-api/tree/data) | main copy (private) | `git clone --branch data --single-branch https://github.com/UitbreidenAI/drug-exp-api.git ozempic-data` |
 | [Tsovinar1986/Ozempic](https://github.com/Tsovinar1986/Ozempic/tree/data) | synced after every run (public) | `git clone --branch data --single-branch https://github.com/Tsovinar1986/Ozempic.git ozempic-data` |
+| [adele-kha/uitbreiden_drug_experience](https://github.com/adele-kha/uitbreiden_drug_experience/tree/data) | synced after every run | `git clone --branch data --single-branch https://github.com/adele-kha/uitbreiden_drug_experience.git ozempic-data` |
 
 ## Ozempic export: 72,883 of 73,000 (99.8%)
 
