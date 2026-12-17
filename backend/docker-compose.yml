@@ -1,0 +1,22 @@
+# Backend + TURN server. Run from this folder: docker compose up --build
+services:
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: sqlite:////data/cadence.db
+      DATA_DIR: /comments
+    volumes:
+      - db:/data
+      - ../data/curated/comments:/comments:ro   # the data branch, if cloned to ../data
+    ports:
+      - "8000:8000"
+
+  turn:
+    image: coturn/coturn:4.6
+    network_mode: host   # TURN needs its relay port range reachable directly
+    volumes:
+      - ./deploy/turnserver.conf:/etc/coturn/turnserver.conf:ro
+
+volumes:
+  db:

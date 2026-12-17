@@ -1,0 +1,125 @@
+name: Collect Reddit data
+
+on:
+  schedule:
+    # This is the only collector. drug-exp-api's own "Collect Reddit data" workflow is
+    # disabled (Actions tab there) so the two don't share the Arctic Shift rate limit or
+    # collect the same days. Collected data goes to drug-exp-api and is copied to this repository.
+    - cron: "17 8 * * *"   # daily, 08:17 UTC
+  workflow_dispatch:
+    inputs:
+      max_minutes:
+        description: "Collection time budget in minutes (lower it for a quick test run)"
+        type: number
+        default: 300
+
+# Never run two collections at once: both would read and advance the same checkpoint.
+concurrency:
+  group: reddit-collector
+  cancel-in-progress: false
+
+# Collection runs here because this repository is public (free Actions minutes). The data's
+# source of truth is DATA_REPO's data branch; after every run it is copied to this repository's
+# data branch (since 2026-12-01 no longer to adele-kha). Reading and pushing DATA_REPO needs the
+# TEAM_REPO_TOKEN secret: a classic
+# personal access token (ghp_..., repo scope) from an account with write access to both. A
+# fine-grained token (github_pat_...) cannot reach repositories owned by another account.
+# If it expires, runs fail at "Check out data branch" until it is replaced; nothing is lost.
+permissions:
+  contents: write   # push the data copy to this repository's data branch
+
+env:
+  DATA_REPO: UitbreidenAI/drug-exp-api
+  DATA_BRANCH: data
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360  # GitHub maximum; leaves room for export and commit after Collect
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      # Data and the checkpoint live on DATA_REPO's data branch, cloned to ./data. The token
+      # goes in an auth header stored in that clone's own config (stray whitespace from pasting
+      # is stripped), so the later push authenticates too.
+      - name: Check out data branch
+        env:
+          TEAM_REPO_TOKEN: ${{ secrets.TEAM_REPO_TOKEN }}
+        run: |
+          token=$(printf %s "$TEAM_REPO_TOKEN" | tr -d '[:space:]')
+          if [ -z "$token" ]; then
+            echo "::error::TEAM_REPO_TOKEN secret is missing; it is needed to read and save data in $DATA_REPO"
+            exit 1
+          fi
+          case "$token" in
+            ghp_*) ;;
+            github_pat_*) echo "::warning::TEAM_REPO_TOKEN is a fine-grained token; it cannot reach repositories owned by another account. Use a classic token (ghp_...) with repo scope." ;;
+            *) echo "::warning::TEAM_REPO_TOKEN does not start with ghp_ (${#token} chars); the secret may hold extra text." ;;
+          esac
+          auth=$(printf 'x-access-token:%s' "$token" | base64 -w0)
+          echo "::add-mask::$auth"
+          header="AUTHORIZATION: basic $auth"
+          git -c http.https://github.com/.extraheader="$header" clone --quiet --depth=1 \
+            --branch "$DATA_BRANCH" "https://github.com/${DATA_REPO}.git" data
+          git -C data config http.https://github.com/.extraheader "$header"
+
+      # The collector stops on its own after 5h (between days) so the run ends
+      # green; the step timeout is only a backstop for a day stuck in rate-limit waits
+      # (one request can retry for up to 20 minutes past the budget). If the API stays
+      # blocked or down, the collector pauses and retries instead of failing the run.
+      - name: Collect
+        timeout-minutes: 345
+        run: >-
+          python -m collector.collect --config config/subreddits.yaml --dest data
+          --max-minutes ${{ inputs.max_minutes || 300 }}
+
+      - name: Export latest Ozempic comments
+        if: always()
+        run: >-
+          python scripts/extract_ozempic_comments.py
+          --input data/curated/comments
+          --output data/exports/ozempic_100k_comments.csv
+
+      - name: Write data README
+        if: always()
+        run: python scripts/write_data_readme.py --data data
+
+      # Save this run's data to DATA_REPO and copy it to this repository's data branch. If
+      # something else changed either branch meanwhile (a manual commit, or drug-exp-api's own
+      # collector if re-enabled), the script merges it in (union of day files; this run's file
+      # wins where both wrote the same day; checkpoint takes the later date per stream), rebuilds
+      # the export and data README, and pushes. Never forced. This repository uses GITHUB_TOKEN.
+      - name: Save and sync data
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/save_and_sync.sh data "$DATA_REPO" "$GITHUB_REPOSITORY=GH_TOKEN"
+
+      # Refresh the numbers block in this repository's README.md on main, so the code page
+      # always shows how much has been collected. Uses GITHUB_TOKEN (contents: write); pushes
+      # made with it do not trigger other workflows. Rebases first in case main moved during
+      # the run; only README.md's marked block changes, so the rebase does not conflict.
+      - name: Update numbers in main README
+        if: ${{ always() && github.ref == 'refs/heads/main' }}
+        run: |
+          if [ ! -d data/.git ]; then
+            echo "No data checkout; README numbers left as they are"
+            exit 0
+          fi
+          python scripts/write_data_readme.py --data data --main-readme README.md
+          if git diff --quiet -- README.md; then
+            exit 0
+          fi
+          git add README.md
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898237+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet -m "Update collected-data numbers in README"
+          git pull --quiet --rebase origin main
+          git push origin HEAD:main
