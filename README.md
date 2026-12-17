@@ -112,8 +112,9 @@ ozempic = pd.read_csv("ozempic-data/exports/ozempic_100k_comments.csv")
 
 Until 2026-10-31 the data was collected on this repository's own `data` branch and copied to both
 team repositories. From then until 2026-11-18 only drug-exp-api was updated; from 2026-11-21 all
-three copies were merged and synced after every run. Since 2026-12-01 the data goes to drug-exp-api
-and this repository only; adele-kha/uitbreiden_drug_experience's `data` branch stops at that date. The code is also kept on the `research-data-reddit` branch of both team repositories.
+three copies were merged and synced after every run. From 2026-12-01 the data went to drug-exp-api
+and this repository only; since 2026-12-17 adele-kha/uitbreiden_drug_experience is synced again too
+(listed in `config/sync_copies.txt`). The code is also kept on the `research-data-reddit` branch of both team repositories.
 
 ### Size
 

@@ -16,6 +16,7 @@ CODE_REPO = "https://github.com/Tsovinar1986/Ozempic"
 DATA_REPOS = [
     ("UitbreidenAI/drug-exp-api", "main copy (private)"),
     ("Tsovinar1986/Ozempic", "synced after every run (public)"),
+    ("adele-kha/uitbreiden_drug_experience", "synced after every run"),
 ]
 EXPORT = "exports/ozempic_100k_comments.csv"
 EXPORT_TARGET = 73_000

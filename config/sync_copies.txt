@@ -1,0 +1,5 @@
+# Extra repositories whose `data` branch receives a copy of the collected data after every run
+# (in addition to DATA_REPO and this repository, which the workflow passes to save_and_sync.sh).
+# One owner/repo per line. They are reached with the TEAM_REPO_TOKEN login stored in the data
+# checkout, so that token needs write access to each of them.
+adele-kha/uitbreiden_drug_experience

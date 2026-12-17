@@ -3,7 +3,8 @@
 #
 # Usage: scripts/save_and_sync.sh <data checkout> <main repo> [<copy repo>=<TOKEN_ENV_VAR>...]
 #   e.g. scripts/save_and_sync.sh data UitbreidenAI/drug-exp-api Tsovinar1986/Ozempic=GH_TOKEN
-#   (what the workflow runs; since 2026-12-01 adele-kha/uitbreiden_drug_experience is no longer synced)
+#   (what the workflow runs). Repositories listed in config/sync_copies.txt are copies too; they
+#   use the login stored in the data checkout (TEAM_REPO_TOKEN), like the main repository.
 #
 # Something else may also write the data branch (drug-exp-api's own collector, now disabled,
 # or a manual commit), and a copy can end up ahead of the main repository. A plain push then fails ("fetch first") and the
@@ -28,6 +29,13 @@ shift 2
 base=${GIT_BASE:-https://github.com}
 branch=${DATA_BRANCH:-data}
 code_dir=$(cd "$(dirname "$0")/.." && pwd)
+# Copies from config/sync_copies.txt (no "=TOKEN": they use the checkout's stored auth).
+if [ -f "$code_dir/config/sync_copies.txt" ]; then
+  while read -r repo _; do
+    case "$repo" in ''|'#'*) continue ;; esac
+    set -- "$@" "$repo"
+  done < "$code_dir/config/sync_copies.txt"
+fi
 gha() { [ -n "${GITHUB_ACTIONS:-}" ] && echo "::$1::$2" || echo "$1: $2" >&2; }
 
 cd "$data" || { gha error "No data checkout at $data; nothing to save or sync"; exit 1; }
@@ -41,6 +49,7 @@ oldest() { jq -r '[.[]] | min // "partial day"' state/checkpoint.json 2>/dev/nul
 with_token() {
   local repo=$1 var=$2; shift 2
   local token auth
+  [ -z "$var" ] && { g "$@"; return; }   # no token named: use the checkout's stored auth
   token=$(printf %s "${!var:-}" | tr -d '[:space:]')
   auth=$(printf 'x-access-token:%s' "$token" | base64 | tr -d '\n')
   [ -n "${GITHUB_ACTIONS:-}" ] && echo "::add-mask::$auth"
@@ -101,7 +110,7 @@ for attempt in 1 2 3; do
     gha warning "could not fetch $main"
   fi
   for spec in "$@"; do
-    repo=${spec%%=*} var=${spec#*=}
+    repo=${spec%%=*} var=; [[ $spec == *=* ]] && var=${spec#*=}
     if with_token "$repo" "$var" fetch --quiet "$base/$repo.git" \
          "+refs/heads/$branch:refs/remotes/copy/$repo"; then
       merge_in "copy/$repo" "$repo" && merged=1
@@ -123,7 +132,7 @@ for attempt in 1 2 3; do
   echo "Saved to $main (oldest next day: $(oldest))"
   failed=0
   for spec in "$@"; do
-    repo=${spec%%=*} var=${spec#*=}
+    repo=${spec%%=*} var=; [[ $spec == *=* ]] && var=${spec#*=}
     if with_token "$repo" "$var" push --quiet "$base/$repo.git" "HEAD:refs/heads/$branch"; then
       echo "Synced $branch to $repo"
     else
