@@ -3,7 +3,9 @@
 import argparse
 import csv
 import json
+import os
 import re
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -364,6 +366,22 @@ def update_main_readme(readme, data_dir, now):
     return True
 
 
+def start_from_latest_main(readme):
+    """In Actions: move the code checkout to the current origin/main before editing README.md.
+
+    A run checks out main as it was when the run was queued. If another run pushed new README
+    numbers meanwhile, committing on that old main conflicts with them on the same lines when
+    the workflow rebases before pushing. Starting from the latest main avoids that. Only the
+    code checkout moves; the data checkout (./data, ignored by git) is untouched.
+    """
+    repo = readme.resolve().parent
+    git = ["git", "-C", str(repo)]
+    if subprocess.run(git + ["fetch", "--quiet", "origin", "main"]).returncode == 0:
+        subprocess.run(git + ["reset", "--quiet", "--hard", "FETCH_HEAD"], check=True)
+    else:
+        print("could not fetch origin/main; editing README.md on the checked-out commit")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", default="data", help="data branch checkout (default: ./data)")
@@ -375,6 +393,8 @@ def main():
     data_dir = Path(args.data)
     now = datetime.now(timezone.utc)
     if args.main_readme:
+        if os.environ.get("GITHUB_ACTIONS"):
+            start_from_latest_main(Path(args.main_readme))
         changed = update_main_readme(Path(args.main_readme), data_dir, now)
         print("main README numbers updated" if changed else "main README numbers unchanged")
         return
