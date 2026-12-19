@@ -4,8 +4,8 @@ Reddit posts and comments from six GLP-1 subreddits, collected daily (via the Ar
 API) by the workflow in [Tsovinar1986/Ozempic](https://github.com/Tsovinar1986/Ozempic). This branch holds only data; the
 code, the schema and how collection works are described in the [main README](https://github.com/Tsovinar1986/Ozempic#readme).
 
-_Updated automatically after every run. Last update: 2026-12-18 21:55 UTC.
-Oldest stream continues from 2025-06-09._
+_Updated automatically after every run. Last update: 2026-12-19 19:17 UTC.
+Oldest stream continues from 2025-06-11._
 
 **Ozempic comments: 73,000 of 73,000 (100.0%)** `████████████████████`
 
@@ -13,18 +13,19 @@ Oldest stream continues from 2025-06-09._
 
 | | rows |
 |---|---:|
-| comments | 3,598,034 |
-| posts | 236,299 |
+| comments | 3,613,718 |
+| posts | 237,282 |
 | Ozempic export | 73,000 of 73,000 (100.0%) |
 
 ## Latest run
 
-The run at 2026-12-18 21:55 UTC added **+16,286 comments**, **+909 posts** and **+0** Ozempic comments (now 73,000 of 73,000 (100.0%)); the oldest stream moved from 2025-06-07 to 2025-06-09.
+The run at 2026-12-19 19:17 UTC added **+15,684 comments**, **+983 posts** and **+0** Ozempic comments (now 73,000 of 73,000 (100.0%)); the oldest stream moved from 2025-06-09 to 2025-06-11.
 
 Recent runs (newest first; full list in `state/run_history.jsonl`):
 
 | run (UTC) | comments added | posts added | export rows added | comments total | posts total | oldest next day |
 |---|---:|---:|---:|---:|---:|---|
+| 2026-12-19 19:17 | +15,684 | +983 | +0 | 3,613,718 | 237,282 | 2025-06-11 |
 | 2026-12-18 21:55 | +16,286 | +909 | +0 | 3,598,034 | 236,299 | 2025-06-09 |
 | 2026-12-18 16:51 | +1,621 | +486 | +105 | 3,581,748 | 235,390 | 2025-06-07 |
 | 2026-12-18 01:28 | +5,867 | +0 | +12 | 3,580,127 | 234,904 | 2025-06-07 |
@@ -34,7 +35,6 @@ Recent runs (newest first; full list in `state/run_history.jsonl`):
 | 2026-12-04 22:33 | +3,801 | +0 | +10 | 3,569,086 | 234,368 | 2025-06-05 |
 | 2026-12-03 15:19 | +9,562 | +546 | +107 | 3,565,285 | 234,368 | 2025-06-05 |
 | 2026-12-02 10:50 | +1,622 | +544 | +82 | 3,555,723 | 233,822 | 2025-06-04 |
-| 2026-12-01 02:41 | +5,743 | +0 | +13 | 3,554,101 | 233,278 | 2025-06-04 |
 
 ## Where to get it
 
@@ -54,34 +54,34 @@ Recent runs (newest first; full list in `state/run_history.jsonl`):
 | target | 73,000 |
 | still to collect | 0: target reached; each run now swaps the oldest comments for newer ones |
 | added by the latest run | +0 |
-| comment dates | 2024-01-03 → 2025-06-09 |
+| comment dates | 2024-01-04 → 2025-06-10 |
 
 File: `exports/ozempic_100k_comments.csv`. Columns: `comment_id, subreddit, author, body, score, created_at, permalink`.
 Bodies can contain line breaks, so count rows with a CSV reader, not `wc -l`.
 
 ## Collected so far
 
-**Comments: 3,598,034 rows**
+**Comments: 3,613,718 rows**
 
 | subreddit | rows | from | through |
 |---|---:|---|---|
-| Zepbound | 1,293,005 | 2024-01-01 | 2025-06-08 |
-| tirzepatidecompound | 768,481 | 2024-01-01 | 2025-06-08 |
-| Mounjaro | 544,285 | 2024-01-01 | 2025-06-08 |
-| Semaglutide | 537,509 | 2024-01-01 | 2025-06-08 |
-| Ozempic | 417,456 | 2024-01-01 | 2025-06-09 |
-| compoundedsemaglutide | 37,298 | 2024-01-01 | 2025-06-08 |
+| Zepbound | 1,299,973 | 2024-01-01 | 2025-06-10 |
+| tirzepatidecompound | 771,958 | 2024-01-01 | 2025-06-10 |
+| Mounjaro | 546,917 | 2024-01-01 | 2025-06-10 |
+| Semaglutide | 539,378 | 2024-01-01 | 2025-06-10 |
+| Ozempic | 418,025 | 2024-01-01 | 2025-06-10 |
+| compoundedsemaglutide | 37,467 | 2024-01-01 | 2025-06-10 |
 
-**Posts: 236,299 rows**
+**Posts: 237,282 rows**
 
 | subreddit | rows | from | through |
 |---|---:|---|---|
-| Zepbound | 86,141 | 2024-01-01 | 2025-06-09 |
-| Mounjaro | 41,287 | 2024-01-01 | 2025-06-09 |
-| Semaglutide | 39,108 | 2024-01-01 | 2025-06-09 |
-| tirzepatidecompound | 39,042 | 2024-01-01 | 2025-06-09 |
-| Ozempic | 27,206 | 2024-01-01 | 2025-06-09 |
-| compoundedsemaglutide | 3,515 | 2024-01-01 | 2025-06-09 |
+| Zepbound | 86,529 | 2024-01-01 | 2025-06-11 |
+| Mounjaro | 41,501 | 2024-01-01 | 2025-06-11 |
+| tirzepatidecompound | 39,240 | 2024-01-01 | 2025-06-11 |
+| Semaglutide | 39,206 | 2024-01-01 | 2025-06-11 |
+| Ozempic | 27,273 | 2024-01-01 | 2025-06-11 |
+| compoundedsemaglutide | 3,533 | 2024-01-01 | 2025-06-11 |
 
 ## Files
 
