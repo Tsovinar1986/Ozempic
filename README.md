@@ -59,13 +59,13 @@ Recent runs (newest first; full list in `state/run_history.jsonl`):
 <!-- Written by scripts/write_data_readme.py after every collection run; edits here are overwritten. -->
 **Ozempic export: 73,000 of 73,000 (100.0%)** `████████████████████` target reached.
 
-_Numbers as of 2026-12-18 16:52 UTC; next day to collect: 2025-06-07. The latest run (2026-12-18 16:51 UTC) added +1,621 comments, +486 posts and +105 Ozempic comments._
+_Numbers as of 2026-12-19 19:18 UTC; next day to collect: 2025-06-11. The latest run (2026-12-19 19:17 UTC) added +15,684 comments, +983 posts and +0 Ozempic comments._
 
 | | rows | by subreddit | days covered |
 |---|---:|---|---|
-| comments | 3,581,748 | Zepbound 1.29M · tirzepatidecompound 764k · Mounjaro 541k · Semaglutide 537k · Ozempic 416k · compoundedsemaglutide 37k | 2024-01-01 → 2025-06-06 … 2025-06-07 |
-| posts | 235,390 | Zepbound 86k · Mounjaro 41k · Semaglutide 39k · tirzepatidecompound 39k · Ozempic 27k · compoundedsemaglutide 3.5k | 2024-01-01 → 2025-06-07 |
-| Ozempic export | 73,000 of 73,000 (100.0%) | comments from any subreddit mentioning "ozempic" | 2024-01-01 → 2025-06-07 |
+| comments | 3,613,718 | Zepbound 1.30M · tirzepatidecompound 772k · Mounjaro 547k · Semaglutide 539k · Ozempic 418k · compoundedsemaglutide 37k | 2024-01-01 → 2025-06-10 |
+| posts | 237,282 | Zepbound 87k · Mounjaro 42k · tirzepatidecompound 39k · Semaglutide 39k · Ozempic 27k · compoundedsemaglutide 3.5k | 2024-01-01 → 2025-06-11 |
+| Ozempic export | 73,000 of 73,000 (100.0%) | comments from any subreddit mentioning "ozempic" | 2024-01-04 → 2025-06-10 |
 <!-- data-stats:end -->
 
 The block above is rewritten on `main` by the workflow after every run. The `data` branch's own README.md is regenerated after every run with current numbers, the same
