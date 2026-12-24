@@ -59,7 +59,7 @@ Recent runs (newest first; full list in `state/run_history.jsonl`):
 <!-- Written by scripts/write_data_readme.py after every collection run; edits here are overwritten. -->
 **Ozempic export: 73,000 of 73,000 (100.0%)** `████████████████████` target reached.
 
-_Numbers as of 2026-12-23 20:52 UTC; next day to collect: 2025-06-15. The latest run (2026-12-20 19:43 UTC) added +33,641 comments, +1,464 posts and +0 Ozempic comments._
+_Numbers as of 2026-12-24 15:46 UTC; next day to collect: 2025-06-15. The latest run (2026-12-20 19:43 UTC) added +33,641 comments, +1,464 posts and +0 Ozempic comments._
 
 | | rows | by subreddit | days covered |
 |---|---:|---|---|
