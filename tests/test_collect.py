@@ -199,3 +199,30 @@ def test_fetch_range_shrinks_pages_when_the_api_keeps_timing_out(monkeypatch):
     assert [x["id"] for x in got] == [x["id"] for x in items]
     assert asked[:5] == [100, 100, 50, 50, 25]
     assert set(asked[5:]) == {25}  # the smaller size is kept for the rest of the range
+
+
+def test_get_retries_redirect_loops(monkeypatch):
+    import requests
+
+    monkeypatch.setattr("collector.collect.time.sleep", lambda _: None)
+    calls = {"n": 0}
+
+    class Response:
+        status_code = 200
+        headers = {}
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"data": [{"id": "item"}]}
+
+    class Session:
+        def get(self, url, params, timeout):
+            calls["n"] += 1
+            if calls["n"] == 1:  # the API sent requests round in a redirect loop (Dec 2026)
+                raise requests.TooManyRedirects("Exceeded 30 redirects.")
+            return Response()
+
+    assert _get(Session(), "https://example.com/api", {}) == [{"id": "item"}]
+    assert calls["n"] == 2

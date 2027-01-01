@@ -66,7 +66,7 @@ def _get(session, url, params):
         time.sleep(REQUEST_PAUSE_S)
         try:
             resp = session.get(url, params=params, timeout=30)
-        except (requests.ConnectionError, requests.Timeout) as e:
+        except (requests.ConnectionError, requests.Timeout, requests.TooManyRedirects) as e:
             wait = min(2 ** attempt * 15, MAX_WAIT_S)
             log.warning("%s, retrying in %ds", type(e).__name__, wait)
             time.sleep(wait)
